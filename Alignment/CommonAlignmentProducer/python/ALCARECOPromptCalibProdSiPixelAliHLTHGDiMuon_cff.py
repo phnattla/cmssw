@@ -3,7 +3,7 @@ import FWCore.ParameterSet.Config as cms
 # ------------------------------------------------------------------------------
 # configure a filter to run only on the events selected by TkAlZMuMu AlcaReco
 from HLTrigger.HLTfilters.hltHighLevel_cfi import *
-ALCARECOTkAlZMuMuFilterForSiPixelAli = hltHighLevel.clone(
+ALCARECOTkAlZMuMuFilterForSiPixelAliHLT = hltHighLevel.clone(
     HLTPaths = ['pathALCARECOTkAlZMuMu'], # ???
     throw = True, ## dont throw on unknown path names,
     TriggerResultsTag = "TriggerResults::RECO"
@@ -125,7 +125,7 @@ SiPixelAliMillePedeFileConverterHLTHGDimuon = cms.EDProducer(
 )
 
 seqALCARECOPromptCalibProdSiPixelAliHLTHGDiMu = cms.Sequence(
-    ALCARECOTkAlZMuMuFilterForSiPixelAli*
+    ALCARECOTkAlZMuMuFilterForSiPixelAliHLT*
     LSNumberFilter*
     offlineBeamSpot*
     SiPixelAliLooseSelectorHLTHGDimuon*

@@ -13,7 +13,7 @@ onlineBeamSpot = RecoVertex.BeamSpotProducer.BeamSpotOnline_cfi.onlineBeamSpotPr
 
 # Ingredient: ALCARECOTkAlMinBiasHLT
 from  Alignment.CommonAlignmentProducer.ALCARECOTkAlMinBias_cff import ALCARECOTkAlMinBias
-ALCARECOTkAlMinBiasHLT = ALCARECOTkAlMinBias.clone(
+ALCARECOTkAlMinBiasHLTTracks = ALCARECOTkAlMinBias.clone(
     src = cms.InputTag("hltMergedTracks")
 )
 
@@ -24,7 +24,7 @@ from Alignment.CommonAlignmentProducer.AlignmentTrackSelector_cfi import Alignme
 SiPixelAliLooseSelectorHLT = AlignmentTrackSelector.clone(
     applyBasicCuts = True,
     #filter = True,
-    src = 'ALCARECOTkAlMinBiasHLT',
+    src = 'ALCARECOTkAlMinBiasHLTTracks',
     trackQualities = ["loose"],
     pMin = 4.,
 )
@@ -145,7 +145,7 @@ SiPixelAliMillePedeFileConverterHLT = cms.EDProducer(
     fileBlobLabel = cms.string(''),
 )
 
-seqALCARECOPromptCalibProdSiPixelAli = cms.Sequence(
+seqALCARECOPromptCalibProdSiPixelAliHLT = cms.Sequence(
     ALCARECOTkAlMinBiasFilterForSiPixelAliHLT*
     LSNumberFilter*
     onlineBeamSpot*
