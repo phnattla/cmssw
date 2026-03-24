@@ -3,6 +3,7 @@
 
 #include "Alignment/MillePedeAlignmentAlgorithm/plugins/MillePedeFileConverter.h"
 #include "FWCore/Framework/interface/LuminosityBlock.h"
+#include "DataFormats/Alignment/interface/AlignmentToken.h"
 
 #include "FWCore/MessageLogger/interface/MessageLogger.h"
 #include "CondFormats/Common/interface/FileBlobCollection.h"
@@ -16,6 +17,7 @@ MillePedeFileConverter::MillePedeFileConverter(const edm::ParameterSet& iConfig)
       fileBlobLabel_(iConfig.getParameter<std::string>("fileBlobLabel")) {
   // We define what this producer produces: A FileBlobCollection
   produces<FileBlobCollection, edm::Transition::EndLuminosityBlock>(fileBlobLabel_);
+  consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
 }
 
 void MillePedeFileConverter::endLuminosityBlockProduce(edm::LuminosityBlock& iLumi, const edm::EventSetup& iSetup) {
@@ -61,6 +63,9 @@ void MillePedeFileConverter::fillDescriptions(edm::ConfigurationDescriptions& de
           "It's probably a good idea to keep the label the same as the "
           "original filename(s). See configuration of "
           "MillePedeFileExtractor, it should be the same there.");
+
+  desc.add<edm::InputTag>("alignmentTokenSrc", edm::InputTag("SiPixelAliPedeAlignmentProducer"));
+//   descriptions.addWithDefaultLabel(desc);
 
   descriptions.add("millePedeFileConverter", desc);
   descriptions.setComment(

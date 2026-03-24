@@ -27,6 +27,7 @@
 
 class AlignmentProducerAsAnalyzer : public AlignmentProducerBase,
                                     public edm::one::EDProducer<edm::EndProcessBlockProducer,
+                                                                edm::EndLuminosityBlockProducer,
                                                                 edm::one::WatchLuminosityBlocks,
                                                                 edm::one::WatchRuns,
                                                                 edm::one::SharedResources,
@@ -50,12 +51,14 @@ public:  //====================================================================
 
   void beginLuminosityBlock(const edm::LuminosityBlock&, const edm::EventSetup&) override;
   void endLuminosityBlock(const edm::LuminosityBlock&, const edm::EventSetup&) override;
+  void endLuminosityBlockProduce(edm::LuminosityBlock&, const edm::EventSetup&) override;
   void endProcessBlockProduce(edm::ProcessBlock& processBlock) override;
 
   void accumulate(const edm::Event&, const edm::EventSetup&) override;
 
 private:
-  edm::EDPutTokenT<AlignmentToken> token_;
+  edm::EDPutTokenT<AlignmentToken> token1_;
+  edm::EDPutTokenT<AlignmentToken> token2_;
   bool getTrajTrackAssociationCollection(const edm::Event&, edm::Handle<TrajTrackAssociationCollection>&) override;
   bool getBeamSpot(const edm::Event&, edm::Handle<reco::BeamSpot>&) override;
   bool getTkFittedLasBeamCollection(const edm::Run&, edm::Handle<TkFittedLasBeamCollection>&) override;

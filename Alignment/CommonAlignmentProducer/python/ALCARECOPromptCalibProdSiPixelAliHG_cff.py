@@ -25,7 +25,8 @@ SiPixelAliMilleAlignmentProducerHG = SiPixelAliMilleAlignmentProducer.clone(
 SiPixelAliMillePedeFileConverterHG = cms.EDProducer("MillePedeFileConverter",
                                                     fileDir = cms.string(SiPixelAliMilleAlignmentProducerHG.algoConfig.fileDir.value()),
                                                     inputBinaryFile = cms.string(SiPixelAliMilleAlignmentProducerHG.algoConfig.binaryFile.value()),
-                                                    fileBlobLabel = cms.string(''))
+                                                    fileBlobLabel = cms.string(''),
+                                                    alignmentTokenSrc = cms.InputTag("SiPixelAliPedeAlignmentProducerHG"))
 
 seqALCARECOPromptCalibProdSiPixelAliHG = cms.Sequence(ALCARECOTkAlMinBiasFilterForSiPixelAli*
                                                       LSNumberFilter*

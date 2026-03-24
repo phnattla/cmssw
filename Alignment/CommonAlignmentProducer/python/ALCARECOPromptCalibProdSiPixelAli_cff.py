@@ -144,6 +144,7 @@ SiPixelAliMillePedeFileConverter = cms.EDProducer("MillePedeFileConverter",
                                                   inputBinaryFile = cms.string(SiPixelAliMilleAlignmentProducer.algoConfig.binaryFile.value()),
                                                   #FIXME: why was the label removed? Don't we want a label?
                                                   fileBlobLabel = cms.string(''),
+                                                  alignmentTokenSrc = cms.InputTag("SiPixelAliPedeAlignmentProducer"),
                                                  )
 
 

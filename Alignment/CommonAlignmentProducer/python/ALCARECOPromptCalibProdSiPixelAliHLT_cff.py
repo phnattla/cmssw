@@ -97,6 +97,7 @@ SiPixelAliMillePedeFileConverterHLT = cms.EDProducer(
     fileDir = cms.string(SiPixelAliMilleAlignmentProducerHLT.algoConfig.fileDir.value()),
     inputBinaryFile = cms.string(SiPixelAliMilleAlignmentProducerHLT.algoConfig.binaryFile.value()),
     fileBlobLabel = cms.string(''),
+    alignmentTokenSrc = cms.InputTag("SiPixelAliPedeAlignmentProducerHLT")
 )
 
 seqALCARECOPromptCalibProdSiPixelAliHLT = cms.Sequence(
