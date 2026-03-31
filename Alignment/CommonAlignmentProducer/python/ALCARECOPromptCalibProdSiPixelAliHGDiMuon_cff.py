@@ -120,8 +120,7 @@ SiPixelAliTrackFitterHGDimuon = SiPixelAliTrackFitter.clone(
 SiPixelAliMillePedeFileConverterHGDimuon = cms.EDProducer("MillePedeFileConverter",
                                                          fileDir = cms.string(SiPixelAliMilleAlignmentProducerHGDimuon.algoConfig.fileDir.value()),
                                                          inputBinaryFile = cms.string(SiPixelAliMilleAlignmentProducerHGDimuon.algoConfig.binaryFile.value()),
-                                                         fileBlobLabel = cms.string(''),
-                                                        alignmentTokenSrc = cms.InputTag("SiPixelAliPedeAlignmentProducerHGDimuon"))
+                                                         fileBlobLabel = cms.string(''))
 
 seqALCARECOPromptCalibProdSiPixelAliHGDiMu = cms.Sequence(ALCARECOTkAlZMuMuFilterForSiPixelAli*
                                                           LSNumberFilter*

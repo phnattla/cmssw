@@ -8,6 +8,7 @@
 
 /*** Header file ***/
 #include "AlignmentProducerAsAnalyzer.h"
+#include "DataFormats/Alignment/interface/AlignmentToken.h"
 
 #include "CommonTools/UtilAlgos/interface/TFileService.h"
 #include "FWCore/Framework/interface/MakerMacros.h"
@@ -15,8 +16,7 @@
 //------------------------------------------------------------------------------
 AlignmentProducerAsAnalyzer::AlignmentProducerAsAnalyzer(const edm::ParameterSet& config)
     : AlignmentProducerBase(config, consumesCollector()),
-      token1_(produces<AlignmentToken, edm::Transition::EndLuminosityBlock>("lumiToken")),
-      token2_(produces<AlignmentToken, edm::Transition::EndProcessBlock>("processToken")) {
+      token_(produces<AlignmentToken, edm::Transition::EndProcessBlock>()) {
   usesResource(TFileService::kSharedResource);
 
   tjTkAssociationMapToken_ = consumes<TrajTrackAssociationCollection>(tjTkAssociationMapTag_);
@@ -24,6 +24,7 @@ AlignmentProducerAsAnalyzer::AlignmentProducerAsAnalyzer(const edm::ParameterSet
   tkLasBeamToken_ = consumes<TkFittedLasBeamCollection>(tkLasBeamTag_);
   tsosVectorToken_ = consumes<TsosVectorCollection>(tkLasBeamTag_);
   clusterValueMapToken_ = consumes<AliClusterValueMap>(clusterValueMapTag_);
+  consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
 }
 
 //------------------------------------------------------------------------------
@@ -48,19 +49,13 @@ void AlignmentProducerAsAnalyzer::beginLuminosityBlock(const edm::LuminosityBloc
 
 //------------------------------------------------------------------------------
 void AlignmentProducerAsAnalyzer::endLuminosityBlock(const edm::LuminosityBlock& lumiBlock,
-                                                     const edm::EventSetup& setup) {}
-
-void AlignmentProducerAsAnalyzer::endLuminosityBlockProduce(edm::LuminosityBlock& lumiBlock,
                                                      const edm::EventSetup& setup) {
-  const AlignmentToken valueToPut1{};
-  lumiBlock.emplace(token1_, valueToPut1);
-
   endLuminosityBlockImpl(lumiBlock, setup);
 }
 
 void AlignmentProducerAsAnalyzer::endProcessBlockProduce(edm::ProcessBlock& processBlock) {
   const AlignmentToken valueToPut2{};
-  processBlock.emplace(token2_, valueToPut2);
+  processBlock.emplace(token_, valueToPut2);
 
   terminateProcessing();
   if (!finish()) {

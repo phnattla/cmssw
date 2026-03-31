@@ -17,7 +17,8 @@ MillePedeFileConverter::MillePedeFileConverter(const edm::ParameterSet& iConfig)
       fileBlobLabel_(iConfig.getParameter<std::string>("fileBlobLabel")) {
   // We define what this producer produces: A FileBlobCollection
   produces<FileBlobCollection, edm::Transition::EndLuminosityBlock>(fileBlobLabel_);
-  consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
+//   consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
+  produces<AlignmentToken, edm::Transition::EndProcessBlock>("alignmentTokenSrc");
 }
 
 void MillePedeFileConverter::endLuminosityBlockProduce(edm::LuminosityBlock& iLumi, const edm::EventSetup& iSetup) {
