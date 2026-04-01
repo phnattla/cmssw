@@ -50,7 +50,6 @@ public:  //====================================================================
 
   void beginLuminosityBlock(const edm::LuminosityBlock&, const edm::EventSetup&) override;
   void endLuminosityBlock(const edm::LuminosityBlock&, const edm::EventSetup&) override;
-  void endLuminosityBlockProduce(edm::LuminosityBlock&, const edm::EventSetup&) override;
   void endProcessBlockProduce(edm::ProcessBlock& processBlock) override;
 
   void accumulate(const edm::Event&, const edm::EventSetup&) override;

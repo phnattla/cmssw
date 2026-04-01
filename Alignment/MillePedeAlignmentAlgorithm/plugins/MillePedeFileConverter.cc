@@ -18,10 +18,13 @@ MillePedeFileConverter::MillePedeFileConverter(const edm::ParameterSet& iConfig)
   // We define what this producer produces: A FileBlobCollection
   produces<FileBlobCollection, edm::Transition::EndLuminosityBlock>(fileBlobLabel_);
 //   consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
-  produces<AlignmentToken, edm::Transition::EndProcessBlock>("alignmentTokenSrc");
+  alignmentToken_ = produces<AlignmentToken, edm::Transition::EndLuminosityBlock>("alignmentTokenSrc");
 }
 
 void MillePedeFileConverter::endLuminosityBlockProduce(edm::LuminosityBlock& iLumi, const edm::EventSetup& iSetup) {
+  const AlignmentToken valueToPut{};
+  iLumi.emplace(alignmentToken_, valueToPut);
+
   auto const& moduleType = moduleDescription().moduleName();
   auto const& moduleLabel = moduleDescription().moduleLabel();
 

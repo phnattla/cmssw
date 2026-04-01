@@ -24,6 +24,7 @@
 #include "FWCore/Framework/interface/Event.h"
 #include "FWCore/Framework/interface/MakerMacros.h"
 #include "FWCore/ParameterSet/interface/ParameterSet.h"
+#include "DataFormats/Alignment/interface/AlignmentToken.h"
 
 class MillePedeFileConverter : public edm::one::EDProducer<edm::EndLuminosityBlockProducer> {
 public:
@@ -34,6 +35,7 @@ public:
 private:
   void produce(edm::Event&, const edm::EventSetup&) override {}
   void endLuminosityBlockProduce(edm::LuminosityBlock&, const edm::EventSetup&) final;
+  edm::EDPutTokenT<AlignmentToken> alignmentToken_;
 
   const std::string inputDir_;
   const std::string inputFileName_;

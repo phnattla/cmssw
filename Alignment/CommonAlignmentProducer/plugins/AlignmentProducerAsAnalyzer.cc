@@ -24,7 +24,7 @@ AlignmentProducerAsAnalyzer::AlignmentProducerAsAnalyzer(const edm::ParameterSet
   tkLasBeamToken_ = consumes<TkFittedLasBeamCollection>(tkLasBeamTag_);
   tsosVectorToken_ = consumes<TsosVectorCollection>(tkLasBeamTag_);
   clusterValueMapToken_ = consumes<AliClusterValueMap>(clusterValueMapTag_);
-  consumes<AlignmentToken, edm::InProcess>(iConfig.getParameter<edm::InputTag>("alignmentTokenSrc"));
+  consumes<AlignmentToken, edm::InProcess>(config.getParameter<edm::InputTag>("alignmentTokenSrc"));
 }
 
 //------------------------------------------------------------------------------

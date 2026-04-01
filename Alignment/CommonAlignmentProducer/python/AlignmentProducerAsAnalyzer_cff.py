@@ -77,7 +77,11 @@ AlignmentProducer = cms.EDProducer("AlignmentProducerAsAnalyzer",
                     enableAlignableUpdates = cms.bool(False),
                     
                     # Change tracker alignment record name to avoid confusion bettwen HG and LG PCL alignment
-                    trackerAlignmentRcdName = cms.string("TrackerAlignmentRcd")
+                    trackerAlignmentRcdName = cms.string("TrackerAlignmentRcd"),
+
+                    # Alignment token produced by MillePedeFileConverter, 
+                    # to be consumed by AlignmentProducerAsAnalyzer for correct execution order
+                    alignmentTokenSrc = cms.InputTag("SiPixelAliMillePedeFileConverter")
                     )
 import Geometry.DTGeometryBuilder.dtGeometryDB_cfi
 DTGeometryAlignmentProducerAsAnalyzer = Geometry.DTGeometryBuilder.dtGeometryDB_cfi.DTGeometryESModule.clone()
