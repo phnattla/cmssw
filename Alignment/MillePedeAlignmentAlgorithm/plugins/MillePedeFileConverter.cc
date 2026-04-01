@@ -68,7 +68,7 @@ void MillePedeFileConverter::fillDescriptions(edm::ConfigurationDescriptions& de
           "original filename(s). See configuration of "
           "MillePedeFileExtractor, it should be the same there.");
 
-  desc.add<edm::InputTag>("alignmentTokenSrc", edm::InputTag("SiPixelAliPedeAlignmentProducer"));
+//   desc.add<edm::InputTag>("alignmentTokenSrc", edm::InputTag("SiPixelAliPedeAlignmentProducer"));
 //   descriptions.addWithDefaultLabel(desc);
 
   descriptions.add("millePedeFileConverter", desc);

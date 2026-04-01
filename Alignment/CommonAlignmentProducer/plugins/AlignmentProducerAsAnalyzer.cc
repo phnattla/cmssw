@@ -54,8 +54,8 @@ void AlignmentProducerAsAnalyzer::endLuminosityBlock(const edm::LuminosityBlock&
 }
 
 void AlignmentProducerAsAnalyzer::endProcessBlockProduce(edm::ProcessBlock& processBlock) {
-  const AlignmentToken valueToPut2{};
-  processBlock.emplace(token_, valueToPut2);
+  const AlignmentToken valueToPut{};
+  processBlock.emplace(token_, valueToPut);
 
   terminateProcessing();
   if (!finish()) {
